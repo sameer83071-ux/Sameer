@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Naveen Mobiles</string>
+    <string name="brand_title_caps">NAVEEN MOBILES</string>
+    <string name="brand_tagline">BUY • SELL • ACCESSORIES</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="shop_phone_display">+91 98480 12345</string>
+    <string name="shop_address">Shop No. 14, Ground Floor, Tech Plaza, Main Road, Hyderabad, Telangana 500001</string>
+    <string name="shop_hours">Open Daily • 10:00 AM – 9:30 PM</string>
+    <string name="shop_instagram">\@naveenmobiles.official</string>
+    <string name="shop_upi_id">naveenmobiles@upi</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_sell">Sell</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_account">Account</string>
+</resources>

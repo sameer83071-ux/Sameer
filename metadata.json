@@ -1,0 +1,6 @@
+{
+  "name": "Naveen Mobiles",
+  "description": "Mobile shopping app for Naveen Mobiles to buy and sell new and second-hand smartphones and mobile accessories with cart, wishlist, UPI/COD checkout, order tracking, and admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

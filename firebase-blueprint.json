@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A new smartphone, certified second-hand smartphone, or mobile accessory sold by Naveen Mobiles.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product display title (1-120 chars)." },
+        "productType": { "type": "string", "enum": ["NEW_PHONE", "USED_PHONE", "ACCESSORY"] },
+        "brand": { "type": "string", "description": "Manufacturer brand name." },
+        "category": { "type": "string", "description": "Smartphone or one of the 14 mobile accessory categories." },
+        "price": { "type": "integer", "description": "Original MRP in INR." },
+        "discountPrice": { "type": "integer", "description": "Selling/discounted price in INR (<= price)." },
+        "ram": { "type": "string", "description": "RAM specification for phones (empty for accessories)." },
+        "storage": { "type": "string", "description": "Storage specification for phones (empty for accessories)." },
+        "condition": { "type": "string", "enum": ["Brand New", "Like New", "Mint", "Good", "Fair", "Accessory"] },
+        "description": { "type": "string", "description": "Detailed product description." },
+        "stockCount": { "type": "integer", "description": "Available inventory count." },
+        "imageKey": { "type": "string", "description": "Visual artwork preset key." },
+        "photoBase64": { "type": "string", "description": "Optional compressed JPEG base64 thumbnail." },
+        "featuredTag": { "type": "string", "enum": ["NONE", "NEW_ARRIVAL", "BEST_SELLER", "SPECIAL_OFFER", "SECOND_HAND_DEAL"] },
+        "active": { "type": "boolean", "description": "Whether the product is active in the storefront." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "name", "productType", "brand", "category", "price", "discountPrice",
+        "ram", "storage", "condition", "description", "stockCount",
+        "imageKey", "featuredTag", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Storewide discount offer or promo code created by admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "promoCode": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "maxDiscountAmount": { "type": "integer" },
+        "minOrderAmount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "title", "subtitle", "promoCode", "discountPercent",
+        "maxDiscountAmount", "minOrderAmount", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "SecondHandListing": {
+      "title": "SecondHandListing",
+      "description": "Customer-submitted used smartphone listing for Naveen Mobiles verification and purchase. Contains private IMEI restricted to owner and admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerPhone": { "type": "string" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "ram": { "type": "string" },
+        "storage": { "type": "string" },
+        "condition": { "type": "string", "enum": ["Like New", "Mint", "Good", "Fair"] },
+        "expectedPrice": { "type": "integer" },
+        "imeiNumber": { "type": "string", "description": "Private 15-digit IMEI visible only to the seller and shop admin." },
+        "description": { "type": "string" },
+        "photoBase64List": { "type": "array", "description": "Up to 3 compressed JPEG base64 thumbnails." },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "sellerName", "sellerPhone", "brand", "model", "ram", "storage",
+        "condition", "expectedPrice", "imeiNumber", "description", "photoBase64List",
+        "status", "adminNotes", "createdAt", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed via Cash on Delivery or UPI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "items": { "type": "array", "description": "Ordered line items." },
+        "itemCount": { "type": "integer" },
+        "subtotal": { "type": "integer" },
+        "discountAmount": { "type": "integer" },
+        "promoCode": { "type": "string" },
+        "totalAmount": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "UPI"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "VERIFIED"] },
+        "upiRefId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLACED", "CONFIRMED", "PACKED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"] },
+        "trackingNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "customerName", "customerPhone", "shippingAddress", "items",
+        "itemCount", "subtotal", "discountAmount", "promoCode", "totalAmount",
+        "paymentMethod", "paymentStatus", "upiRefId", "status", "trackingNote",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile containing contact info and saved delivery address.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "email", "phone", "address", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Item inside a customer's shopping cart.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "productType": { "type": "string" },
+        "price": { "type": "integer" },
+        "discountPrice": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "imageKey": { "type": "string" },
+        "ram": { "type": "string" },
+        "storage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "productId", "name", "brand", "productType", "price", "discountPrice",
+        "quantity", "imageKey", "ram", "storage", "createdAt", "updatedAt"
+      ]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Product bookmarked in a customer's wishlist.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "productType": { "type": "string" },
+        "price": { "type": "integer" },
+        "discountPrice": { "type": "integer" },
+        "imageKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["productId", "name", "brand", "productType", "price", "discountPrice", "imageKey", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role assignment.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront catalog of new smartphones, certified second-hand smartphones, and mobile accessories."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Promotional banners and discount codes."
+    },
+    "/second_hand_listings/{listingId}": {
+      "schema": { "$ref": "#/entities/SecondHandListing" },
+      "description": "Private customer submissions to sell second-hand smartphones with IMEI verification."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with UPI/COD payment details and fulfillment tracking."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and delivery details."
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Customer's synced shopping cart items."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer's saved wishlist items."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted shop admin access records."
+    }
+  }
+}
